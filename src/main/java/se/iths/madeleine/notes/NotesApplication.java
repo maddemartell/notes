@@ -75,7 +75,7 @@ public class NotesApplication implements CommandLineRunner {
             note1.addChecklistItem(new ChecklistItem("Gå igenom text1", true));
             note1.addChecklistItem(new ChecklistItem("Gå igenom text2", true));
             note1.addChecklistItem(new ChecklistItem("gör text3", true));
-            Note note3 = new Note("text3");
+            Note note3 = new Note("text13");
             noteRepository.save(note3);
             noteRepository.save(note1);
             noteRepository.save(note2);
