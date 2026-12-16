@@ -3,6 +3,9 @@ package se.iths.madeleine.notes.model;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Document(collection = "notes")
 public class Note {
 
@@ -14,6 +17,15 @@ public class Note {
     private Boolean archived;
     private Integer priority;
 
+    private List<ChecklistItem> checklistItems = new ArrayList<>();
+
+    public void addChecklistItem(ChecklistItem item) {
+        checklistItems.add(item);
+    }
+
+    public List<ChecklistItem> getChecklistItems() {
+        return checklistItems;
+    }
 
     public Note(String title) {
         this.title = title;
