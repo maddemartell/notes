@@ -7,6 +7,8 @@ import se.iths.madeleine.notes.model.ChecklistItem;
 import se.iths.madeleine.notes.model.Note;
 import se.iths.madeleine.notes.repository.NoteRepository;
 
+import java.util.Optional;
+
 @SpringBootApplication
 public class NotesApplication implements CommandLineRunner {
 
@@ -45,5 +47,27 @@ public class NotesApplication implements CommandLineRunner {
         note.addChecklistItem(checklistItem2);
         noteRepository.save(note);
 
+        //nu finns det ett id satt i objektet som heter note
+
+        Optional<Note> optionalNote = noteRepository.findById(note.getId());
+
+        if (optionalNote.isPresent()) {
+            Note auctualNote = optionalNote.get();
+
+
+            if (!note.getChecklistItems().isEmpty()) {
+                optionalNote.get().getChecklistItems().get(0).setDone(true);
+
+                //noteRepository.save(optionalNote.get());
+
+            }
+        }
+
+
+
+
+
     }
 }
+
+
