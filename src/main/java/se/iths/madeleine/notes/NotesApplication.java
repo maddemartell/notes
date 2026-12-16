@@ -3,9 +3,11 @@ package se.iths.madeleine.notes;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import se.iths.madeleine.notes.model.Category;
 import se.iths.madeleine.notes.model.ChecklistItem;
 import se.iths.madeleine.notes.model.Note;
 import se.iths.madeleine.notes.repository.NoteRepository;
+import se.iths.madeleine.notes.service.CategoryService;
 
 import java.util.Optional;
 
@@ -13,13 +15,16 @@ import java.util.Optional;
 public class NotesApplication implements CommandLineRunner {
 
     private final NoteRepository noteRepository;
+    private final CategoryService categoryService;
 
-    public NotesApplication(NoteRepository noteRepository) {
+    public NotesApplication(NoteRepository noteRepository, CategoryService categoryService) {
         this.noteRepository = noteRepository;
+        this.categoryService = categoryService;
     }
 
     public static void main(String[] args) {
         SpringApplication.run(NotesApplication.class, args);
+
     }
 
     @Override
@@ -62,6 +67,19 @@ public class NotesApplication implements CommandLineRunner {
 
             }
         }
+          Category category = categoryService.createCategory("studier");
+            Note note1 = new Note("text1");
+            Note note2 = new Note("text2");
+            note1.setCategory(category);
+            note2.setCategory(category);
+            note1.addChecklistItem(new ChecklistItem("Gå igenom text1", true));
+            note1.addChecklistItem(new ChecklistItem("Gå igenom text2", true));
+            note1.addChecklistItem(new ChecklistItem("gör text3", true));
+            Note note3 = new Note("text3");
+            noteRepository.save(note3);
+            noteRepository.save(note1);
+            noteRepository.save(note2);
+
 
 
 
