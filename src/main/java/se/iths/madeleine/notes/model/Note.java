@@ -2,6 +2,7 @@ package se.iths.madeleine.notes.model;
 
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.DocumentReference;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -10,6 +11,7 @@ import java.util.List;
 public class Note {
 
     @Id
+
     private String id;
 
     private String title;
@@ -17,7 +19,26 @@ public class Note {
     private Boolean archived;
     private Integer priority;
 
+    @DocumentReference
+    private Category category;
+
     private List<ChecklistItem> checklistItems = new ArrayList<>();
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
+    }
+
+    public void setChecklistItems(List<ChecklistItem> checklistItems) {
+        this.checklistItems = checklistItems;
+    }
 
     public void addChecklistItem(ChecklistItem item) {
         checklistItems.add(item);
